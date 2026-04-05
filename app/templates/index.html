@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% import 'bootstrap_wtf.html' as wtf %}
+
+{% block content %}
+    <h1>Hi, {{ current_user.username }}</h1>
+    {% if form %}
+    {{ wtf.quick_form(form) }}
+    {% endif %}
+
+ 
+    {% for post in posts %}
+        {% include '_post.html' %}
+    {% endfor %}
+
+
+<nav aria-label="Post navigation">
+    <ul class="pagination">
+        <li class="page-item{% if not prev_url %} disabled{% endif %}">
+            <a href="{{ prev_url }}" class="page-link">
+                <span aria-hidden="true">&larr;</span>Newer Posts
+            </a>
+        </li>
+        <li class="page-item{% if not next_url %} disabled{% endif %}">
+            <a href="{{ next_url }}" class="page-link">
+                Older Posts <span aria-hidden="true">&rarr;</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+{% endblock %}
+
+
+    
+
+<!---
+    <nav aria-label="Post navigation">
+        {% if prev_url %}
+        <a href="{{ prev_url }}">Newer posts</a>
+        {% endif %}
+        {% if next_url %}
+        <a href="{{ next_url }}">Older posts</a>
+        {% endif %}
+    </nav>
+
+
+
+
