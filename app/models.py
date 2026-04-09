@@ -11,7 +11,7 @@ import jwt
 from flask import current_app
 from app.search import add_to_index, remove_from_index, query_index
 import json
-from time import time
+
 
 
 # Followers association table
@@ -124,6 +124,12 @@ class User(UserMixin, db.Model):
         n = Notification(name=name, payload_json=json.dumps(data), user=self)
         db.session.add(n)
         return n
+
+    @property
+    def last_seen_utc(self):
+        if self.last_seen and self.last_seen.tzinfo is None:
+            return self.last_seen.replace(tzinfo=timezone.utc)
+        return self.last_seen    
     
 
 @login.user_loader

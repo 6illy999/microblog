@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Following</h3>
+{% for following in followings %}
+    <table class="table table-hover">
+          <tr>
+           <td width="70px">
+                <a href="{{ url_for('main.user', username=following.username) }}">
+                    <img src="{{ following.avatar(70) }}" />
+                </a>
+            </td>
+            <td>
+                <a href="{{ url_for('main.user', username=following.username) }}">
+                    {{ following.username }}
+                </a> <br>
+                {% if following.last_seen %} <p>Last seen on: {{ moment(following.last_seen_utc).format('LLL') }}</p>{% endif %}
+                {% if following.about_me %} <p>{{ following.about_me }}</p>{% endif %}
+            </td>
+        </tr>
+    </table>
+    
+ {% endfor %}   
+
+{% endblock %}

@@ -12,7 +12,7 @@ from flask_babel import get_locale
 @bp.before_app_request
 def before_request():
     if current_user.is_authenticated:
-        current_user.last_see = datetime.now(timezone.utc)
+        current_user.last_seen = datetime.now(timezone.utc)
         db.session.commit()
         g.search_form = SearchForm()
     g.locale = str(get_locale())
@@ -222,3 +222,20 @@ def notifications():
         'data': n.get_data(),
         'timestamp': n.timestamp
     } for n in notifications]
+
+
+@bp.route('/followers_page/<username>')  
+@login_required
+def followers_page(username):
+    user = db.session.scalar(sa.select(User).where(User.username == username))
+    followers = db.session.scalars(user.followers.select()).all()
+    return render_template('followers.html', followers=followers)  
+
+
+
+@bp.route('/following_page/<username>')  
+@login_required
+def following_page(username):
+    user = db.session.scalar(sa.select(User).where(User.username == username))
+    followings = db.session.scalars(user.following.select()).all()
+    return render_template('following.html', followings=followings)      
